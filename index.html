@@ -497,6 +497,52 @@
   .info-ok:hover { filter: brightness(1.08); }
   .lock-banner { font-size: 14px; font-weight: 600; color: var(--yellow); background: rgba(255,200,0,0.07); border: 1px solid rgba(255,200,0,0.3); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; }
   .mbox.mlock { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  /* YouTube video (miniatura → klik pušta video na sajtu) */
+  .yt { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; cursor: pointer; border: 1px solid var(--border); }
+  .yt img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s, filter 0.3s; }
+  .yt:hover img { transform: scale(1.03); filter: brightness(0.85); }
+  .yt-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; transform: translate(-50%,-50%); border-radius: 14px; background: rgba(255,0,0,0.92); box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+  .yt-play::after { content: ''; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; }
+  .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .yt.on { cursor: default; }
+  .vid-t { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.85); margin-top: 8px; }
+  .vm { position: fixed; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(5,8,14,0.8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vm.on { display: flex; }
+  .vm-card { position: relative; width: 100%; max-width: 900px; }
+  .vm-card .pm-x { top: -44px; right: 0; }
+  .vm-t { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 22px; color: #fff; margin-top: 10px; }
+  .btn-vid { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(255,0,0,0.45); background: rgba(255,0,0,0.12); color: #fff; font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .btn-vid:hover { background: rgba(255,0,0,0.22); }
+  .btn-vid::before { content: '▶'; color: #ff3b3b; font-size: 12px; }
+  .fin-champ { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 0; font-size: 14px; color: var(--muted2); }
+  .fin-champ b { color: var(--green); font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-size: 20px; margin-left: 4px; }
+  .du-vid { margin-top: 14px; display: flex; justify-content: center; }
+  .du-vid .yt { width: 100%; }
+  /* Bedževi plasmana (FC27 = ova sezona, FC26 = prošla) */
+  .pm-bedz { display: flex; gap: 6px; flex-shrink: 0; margin: -12px 0 -6px auto; }
+  .bdz { display: flex; flex-direction: column; align-items: center; gap: 1px; margin: 0; }
+  .bdz img { height: 64px; width: auto; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5)); transform: rotate(6deg); }
+  .bdz:nth-child(2) img { transform: rotate(-5deg); }
+  .bdz figcaption { font-family: 'Barlow', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; color: var(--muted2); background: rgba(10,14,24,0.7); border: 1px solid var(--border2); border-radius: 999px; padding: 0 6px; line-height: 15px; }
+  .bdz.nova figcaption { color: var(--green); border-color: rgba(173,255,47,0.4); }
+  .du-bedz { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+  .du-bedz .bdz img { height: 38px; }
+  /* Info obaveštenje — YouTube varijanta */
+  .info-card.info-yt { max-width: 720px; }
+  .info-yt .info-b { padding-top: 16px; }
+  .info-yt .yt { border-radius: 0; border: 0; border-bottom: 1px solid var(--border); }
+  .info-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: #ff5a5a; margin-bottom: 6px; }
+  .info-kicker::before { content: '▶'; font-size: 10px; }
+  .info-akcije { display: flex; gap: 10px; margin-top: 18px; }
+  .info-akcije .info-ok { margin-top: 0; flex: 1; }
+  .info-yt-link { flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px; border-radius: 10px; border: 1px solid var(--border2); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; }
+  .info-yt-link:hover { border-color: #ff3b3b; }
+  @media (max-width: 700px) {
+    .bdz img { height: 52px; }
+    .du-bedz .bdz img { height: 30px; }
+    .info-akcije { flex-direction: column-reverse; }
+    .vm-card .pm-x { top: -42px; }
+  }
   footer { text-align: center; padding: 1.5rem 1rem; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
   footer a { color: rgba(173,255,47,0.4); text-decoration: none; }
   footer a:hover { color: var(--green); }
@@ -608,6 +654,14 @@
 
     <div class="dash">
       <div class="dash-side">
+        <div class="panel" id="fin-panel" style="display:none">
+          <div class="panel-h">Finale i meč za 3. mesto<button class="rlink" onclick="goTab('playoff')">Plej-of →</button></div>
+          <div class="rcard"><div id="finbox"></div></div>
+        </div>
+        <div class="panel" id="vid-panel" style="display:none">
+          <div class="panel-h" id="vid-naslov">Video</div>
+          <div id="vidbox"></div>
+        </div>
         <div class="panel">
           <div class="panel-h">Poslednji rezultati<button class="rlink" onclick="goTab('mecevi')">Svi mečevi →</button></div>
           <div class="rcard"><div id="posl"></div></div>
@@ -722,6 +776,7 @@
   </button>
 </div>
 
+<div class="vm" id="vm" onclick="if(event.target===this)zatvoriVideo()"><div class="vm-card"><button class="pm-x" onclick="zatvoriVideo()" aria-label="Zatvori">×</button><div id="vm-body"></div></div></div>
 <div class="info-m" id="info-m" role="dialog" aria-modal="true"><div class="info-card" id="info-card"></div></div>
 <div class="pm" id="pm" onclick="if(event.target===this)zatvoriIgraca()"><div class="pm-card" role="dialog" aria-modal="true" id="pm-card"></div></div>
 <div class="deco" aria-hidden="true"><img class="dc dc-l" id="dc-l" alt=""><img class="dc dc-r" id="dc-r" alt=""></div>
@@ -745,18 +800,26 @@ let INFO = {};
 function infoProcitano(){ try{ return localStorage.getItem('fc27_info_procitano'); }catch(e){ return null; } }
 function prikaziInfo(){
   const el=document.getElementById('info-m'); if(!el) return;
-  const ima=INFO&&INFO.aktivno&&(INFO.naslov||INFO.tekst||INFO.slika);
+  const yid=INFO&&INFO.tip==='yt'?ytId(INFO.yt):null;
+  const ima=INFO&&INFO.aktivno&&(INFO.naslov||INFO.tekst||INFO.slika||yid);
   if(!ima){ el.classList.remove('on'); document.body.classList.remove('info-otvoren'); return; }
   if(String(INFO.verzija)===infoProcitano()) return;
   const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  document.getElementById('info-card').innerHTML=`${INFO.slika?`<img class="info-img" src="${INFO.slika}" alt="">`:''}
-    <div class="info-b">${INFO.naslov?`<h2>${esc(INFO.naslov)}</h2>`:''}${INFO.tekst?`<p>${esc(INFO.tekst)}</p>`:''}
-    <button class="info-ok" onclick="zatvoriInfo()">Razumem</button></div>`;
+  const card=document.getElementById('info-card');
+  card.classList.toggle('info-yt',!!yid);
+  card.innerHTML = yid
+    ? `${ytPlayerHtml(yid)}
+      <div class="info-b"><div class="info-kicker">Novi video</div>${INFO.naslov?`<h2>${esc(INFO.naslov)}</h2>`:''}${INFO.tekst?`<p>${esc(INFO.tekst)}</p>`:''}
+      <div class="info-akcije"><a class="info-yt-link" href="https://youtu.be/${yid}" target="_blank" rel="noopener">Otvori na YouTube-u</a><button class="info-ok" onclick="zatvoriInfo()">Zatvori</button></div></div>`
+    : `${INFO.slika?`<img class="info-img" src="${INFO.slika}" alt="">`:''}
+      <div class="info-b">${INFO.naslov?`<h2>${esc(INFO.naslov)}</h2>`:''}${INFO.tekst?`<p>${esc(INFO.tekst)}</p>`:''}
+      <button class="info-ok" onclick="zatvoriInfo()">Razumem</button></div>`;
   el.classList.add('on'); document.body.classList.add('info-otvoren');
 }
 function zatvoriInfo(){
   try{ localStorage.setItem('fc27_info_procitano', String(INFO.verzija)); }catch(e){}
   document.getElementById('info-m').classList.remove('on'); document.body.classList.remove('info-otvoren');
+  document.getElementById('info-card').innerHTML='';   // zaustavi video ako se puštao
 }
 // Firma iz mejla: kontakt_status() vraća maskiran mejl (g***@4zida.rs) → deo posle @
 const FIRME = {'4zida.rs':'4zida','polovniautomobili.com':'PolovniAutomobili','infostud.com':'Infostud','helloworld.rs':'HelloWorld','inspiragrupa.com':'InspiraGrupa'};
@@ -1097,6 +1160,7 @@ function render() {
 
   // ── Playoff stanje (koristi se u Poslednjim rezultatima i Playoff tabu) ──
   PO_IZR = poIzracunaj(rows.filter(r=>!r.dq).slice(0,12), PO_MECEVI);
+  renderFinBox(); renderVideoBox();
 
   // ── Poslednji rezultati — po vremenu unosa (uneto_at), najnoviji prvi ──
   const poIgre=[];
@@ -1172,7 +1236,7 @@ function render() {
   if(hp){
     const igrano=rows.filter(r=>r.P>0&&!r.dq);
     const lider=igrano[0]||null;
-    const napad=igrano.slice().sort((a,b)=>b.GF-a.GF)[0]||null;
+    const napad=strelciRows()[0]||null;
     // najbolja odbrana: najmanje primljenih golova (samo igrači koji su igrali); nerešeno → više odigranih, pa ime
     const odbrana=igrano.slice().sort((a,b)=>a.GA-b.GA||b.P-a.P||a.ime.localeCompare(b.ime))[0]||null;
     const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -1470,7 +1534,7 @@ function poBoardHtml(S,ed){
     const kol=(naziv,keys)=>`<div class="pob-col"><div class="pob-title">${naziv}</div><div class="pob-list">${keys.map(k=>poKartica(S,k,ed)).join('')}</div></div>`;
     return `<div class="pob-wrap"><div class="pob">
         ${kol('Doigravanje',PO_RUNDE[0].keys)}${kol('Četvrtfinale',PO_RUNDE[1].keys)}${kol('Polufinale',PO_RUNDE[2].keys)}
-        <div class="pob-col"><div class="pob-title">Finale</div><div class="pob-list pob-fin">${poKartica(S,'F',ed)}<div><div class="pob-sub">Pobednik</div>${sampion}</div></div></div>
+        <div class="pob-col"><div class="pob-title">Finale</div><div class="pob-list pob-fin">${poKartica(S,'F',ed)}<div><div class="pob-sub">Pobednik</div>${sampion}${typeof poFinaleExtra==='function'?poFinaleExtra(S):''}</div></div></div>
       </div>
       <div class="pob-3m"><div class="pob-title" style="color:rgba(255,200,0,0.6);padding:0">Meč za 3. mesto</div>${poKartica(S,'3M',ed)}<div class="po-arrow">→</div>${bronza}</div>
     </div>`;
@@ -1482,7 +1546,7 @@ function poBoardHtml(S,ed){
   const r=PO_RUNDE.find(x=>x.id===PO_MOB_RUNDA)||PO_RUNDE[0];
   const tabs=`<div class="pom-tabs">${PO_RUNDE.map(x=>`<button class="pom-tab${x.id===r.id?' on':''}" onclick="poMobIzaberi('${x.id}')">${x.tab}${x.keys.some(k=>poOtvorena(S,k))?'<span class="pom-dot"></span>':''}</button>`).join('')}</div>`;
   const lista=r.id==='F'
-    ?`<div class="pob-title">Finale</div>${poKartica(S,'F',ed)}${sampion}<div class="pob-title" style="margin-top:14px;color:rgba(255,200,0,0.6)">Meč za 3. mesto</div>${poKartica(S,'3M',ed)}${bronza}`
+    ?`<div class="pob-title">Finale</div>${poKartica(S,'F',ed)}${sampion}${typeof poFinaleExtra==='function'?poFinaleExtra(S):''}<div class="pob-title" style="margin-top:14px;color:rgba(255,200,0,0.6)">Meč za 3. mesto</div>${poKartica(S,'3M',ed)}${bronza}`
     :`<div class="pob-title">${r.naziv}</div>`+r.keys.map(k=>poKartica(S,k,ed)).join('');
   return `<div class="pom">${tabs}<div class="pom-list">${lista}</div></div>`;
 }
@@ -1564,6 +1628,16 @@ function mestoProsle(ig){
   return PROSLA_SEZONA[kljucImena(ig&&ig.ime)]||null;
 }
 // U tabelama: samo trofej za prvaka prošle sezone (nalepnice za 1.–4. mesto su u kartici igrača)
+// Plasman OVE sezone (FC27) — bedževi u kartici igrača i duelu
+const OVA_SEZONA = { 'bilic goran':1, 'gojkovic nenad':2, 'horvat tamas':3, 'janos zedi':4 };
+function mestoOve(ig){ return OVA_SEZONA[kljucImena(ig&&ig.ime)]||null; }
+function bedzeviHtml(ig,klasa){
+  const b=[];
+  const n1=mestoOve(ig), n0=mestoProsle(ig);
+  if(n1&&n1<=4) b.push(`<figure class="bdz nova" title="FC27 (ova sezona): ${n1}. mesto"><img src="${n1}.webp?v=4" alt="${n1}. mesto FC27"><figcaption>FC27</figcaption></figure>`);
+  if(n0&&n0<=4) b.push(`<figure class="bdz" title="FC26 (prošla sezona): ${n0}. mesto"><img src="${n0}.webp?v=4" alt="${n0}. mesto FC26"><figcaption>FC26</figcaption></figure>`);
+  return b.length?`<div class="${klasa}">${b.join('')}</div>`:'';
+}
 function medaljaHtml(ig){
   return mestoProsle(ig)===1 ? `<span class="med" title="Šampion prošle sezone">🏆</span>` : '';
 }
@@ -1595,7 +1669,7 @@ function otvoriIgraca(id){
     <button class="pm-x" onclick="zatvoriIgraca()" aria-label="Zatvori">×</button>
     ${foto?`<div class="pm-photo"><img src="${foto}" alt="${esc(ig.ime)}" onerror="this.parentNode.remove();document.getElementById('pm-card').classList.remove('sa-fotom')"></div>`:''}
     ${grb?`<img class="pm-crest" src="${grb.getAttribute('src')}" alt="">`:''}
-    <div class="pm-head"><div class="pm-name">${esc(ig.ime)}</div>${mesto?`<img class="pm-stiker" src="${mesto}.webp?v=4" alt="${mesto}. mesto prošle sezone" title="Prošla sezona: ${mesto}. mesto">`:''}</div>
+    <div class="pm-head"><div class="pm-name">${esc(ig.ime)}</div>${bedzeviHtml(ig,'pm-bedz')}</div>
     ${ig.firma?`<div class="pm-firma">${esc(ig.firma)}</div>`:''}
     <div class="pm-rang"><span style="display:inline-flex;gap:2px">${starsHtml(ig.zvezde||3,14)}</span><span>rang tima ${Number(ig.zvezde||3)} ★</span><span class="pm-sez">${sez}. sezona</span>${ig.diskvalifikovan?'<span class="pm-dnf">DNF · diskvalifikovan</span>':''}</div>
     <div class="pm-grid3">
@@ -1631,7 +1705,7 @@ function otvoriDuel(aId,bId){
     const forma=r?r.forma.slice(-5).reverse().map((x,j)=>`<span class="fb f${x}${j===0?' fnew':''}">${x}</span>`).join(''):'';
     return `<div class="du-side">
       ${f?`<div class="du-photo"><img src="${f}" alt="${esc(ig.ime)}" onerror="this.parentNode.className='du-noph';this.parentNode.textContent='${esc(ini)}'"></div>`:`<div class="du-noph">${esc(ini)}</div>`}
-      <div class="du-name">${esc(ig.ime)}${(n=>n&&n<=4?`<img class="du-stiker" src="${n}.webp?v=4" alt="${n}. mesto prošle sezone" title="Prošla sezona: ${n}. mesto">`:'')(mestoProsle(ig))}</div>
+      <div class="du-name">${esc(ig.ime)}</div>${bedzeviHtml(ig,'du-bedz')}
       ${ig.firma?`<div class="du-firma">${esc(ig.firma)}</div>`:''}
       <div class="fm">${forma||'<span class="du-pos">bez forme</span>'}</div>
       <div class="du-rang"><span style="display:inline-flex;gap:2px">${starsHtml(ig.zvezde||3,12)}</span><span>rang ${Number(ig.zvezde||3)} ★</span></div>
@@ -1646,7 +1720,8 @@ function otvoriDuel(aId,bId){
       <div class="pm-box"><div class="pm-l">Nerešeno</div><div class="pm-v">${dr}</div><div class="pm-s">golovi ${gA}:${gB}</div></div>
       <div class="pm-box"><div class="pm-l">Pobede</div><div class="pm-v" style="color:var(--green)">${wB}</div><div class="pm-s">${esc(B.ime.split(' ')[0])}</div></div>
     </div>
-    <div class="du-list"><div class="du-h">Međusobni mečevi</div>${lista||'<div class="pm-s">Nema zakazanih mečeva.</div>'}</div>`;
+    <div class="du-list"><div class="du-h">Međusobni mečevi</div>${lista||'<div class="pm-s">Nema zakazanih mečeva.</div>'}</div>
+    ${(()=>{ const F=PO_IZR&&PO_IZR.F, vid=videoFinala(); if(!F||!F.A||!F.B||!vid) return ''; const par=new Set([F.A.id,F.B.id]); return (par.has(aId)&&par.has(bId))?`<div class="du-vid"><button class="btn-vid" onclick="this.parentNode.innerHTML=ytEmbed('${vid}')">Pogledaj video finala</button></div>`:''; })()}`;
   document.getElementById('pm').classList.add('on');
 }
 document.addEventListener('click',e=>{
@@ -1736,16 +1811,79 @@ function renderPravila(){
   if(el) el.innerHTML=pravilaHtml(PRAVILA_TEKST??PRAVILA_DEFAULT);
 }
 
-function renderStrelci(){
-  // ── Strelci ──
+// ── YouTube video ──
+// Linkovi se podešavaju u adminu (Info → Video na sajtu); dok nisu podešeni koristi se video finala
+const VIDEO_FINALE_DEFAULT = 'https://youtu.be/YCMdKidKai8';
+function ytId(u){
+  const t=String(u||'').trim();
+  const m=t.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(t) ? t : null);
+}
+function ytEmbed(id){ return `<div class="yt on"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`; }
+function ytPlayerHtml(id){
+  return `<div class="yt" data-yt="${id}" onclick="ytPusti(this)" role="button" aria-label="Pusti video"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"></span></div>`;
+}
+function ytPusti(el){ if(el.classList.contains('on')) return; el.outerHTML=ytEmbed(el.dataset.yt); }
+function videoFinala(){ const v=(PODESAVANJA&&('video_finale' in PODESAVANJA))?PODESAVANJA.video_finale:VIDEO_FINALE_DEFAULT; return ytId(v); }
+function videoNaslovna(){
+  const v=PODESAVANJA&&PODESAVANJA.video_naslovna;
+  if(v&&typeof v==='object') return {id:ytId(v.url), naslov:v.naslov||'Video'};
+  return {id:ytId(VIDEO_FINALE_DEFAULT), naslov:'Finale FC27 Lige'};
+}
+function otvoriVideo(id,naslov){
+  if(!id) return;
+  const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  document.getElementById('vm-body').innerHTML=ytEmbed(id)+(naslov?`<div class="vm-t">${esc(naslov)}</div>`:'');
+  document.getElementById('vm').classList.add('on');
+}
+function zatvoriVideo(){ const el=document.getElementById('vm'); if(!el) return; el.classList.remove('on'); document.getElementById('vm-body').innerHTML=''; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') zatvoriVideo(); });
+// dugme ispod finala u plej-of kosturu (poziva ga zajednički prikaz plej-ofa)
+function poFinaleExtra(S){ const id=videoFinala(); return id?`<div style="margin-top:12px;display:flex;justify-content:center"><button class="btn-vid" onclick="otvoriVideo('${id}','Finale')">Video finala</button></div>`:''; }
+function renderVideoBox(){
+  const p=document.getElementById('vid-panel'); if(!p) return;
+  const v=videoNaslovna();
+  if(!v.id){ p.style.display='none'; return; }
+  p.style.display='';
+  document.getElementById('vid-naslov').textContent=v.naslov;
+  const box=document.getElementById('vidbox');
+  if(box.dataset.yt!==v.id){ box.dataset.yt=v.id; box.innerHTML=ytPlayerHtml(v.id); }   // ne prekida video koji se već gleda
+}
+// Pregled: Finale i meč za 3. mesto
+function renderFinBox(){
+  const p=document.getElementById('fin-panel'); if(!p) return;
+  const S=PO_IZR||{}, F=S.F, T=S['3M'];
+  if(!F||!(F.A||F.B||(T&&(T.A||T.B)))){ p.style.display='none'; return; }
+  p.style.display='';
+  const red=(st,lab)=>{
+    if(!st) return '';
+    const A=st.A, B=st.B, g=st.games&&st.games[0];
+    const ime=x=>x?`<div class="rp-name${st.winner&&st.winner!==x?' l':''}" data-igrac="${x.id}" title="${x.ime}">${kratkoIme(x.ime)}</div>`:`<div class="rp-name" style="color:var(--muted);font-style:italic">???</div>`;
+    const mid=g?`<span class="rscore"${A&&B?` data-duel="${A.id}-${B.id}" title="Međusobni dueli"`:''}>${g.a}<i>:</i>${g.b}</span>`:`<span class="rvs"${A&&B?` data-duel="${A.id}-${B.id}"`:''}>vs</span>`;
+    return `<div class="rmatch"><div class="rteams"><div class="rplayer"><div class="rpt">${ime(A)}</div></div><div class="rvs-mid">${mid}</div><div class="rplayer"><div class="rpt">${ime(B)}</div></div></div><div class="rkolo">${lab}</div></div>`;
+  };
+  const vid=videoFinala();
+  const sampion=F.winner?`<div class="fin-champ"><span>🏆 Šampion<b>${F.winner.ime}</b></span>${vid?`<button class="btn-vid" onclick="otvoriVideo('${vid}','Finale')">Video finala</button>`:''}</div>`
+    :(vid&&F.A&&F.B?`<div class="fin-champ"><span></span><button class="btn-vid" onclick="otvoriVideo('${vid}','Finale')">Video finala</button></div>`:'');
+  document.getElementById('finbox').innerHTML=red(F,'Finale')+red(T,'3. mesto')+sampion;
+}
+
+// Strelci: liga + plej-of; službeni 3:0 / 0:3 se ne računa (pravilo kao u tabeli)
+function strelciRows(){
   const sm={};IG.forEach(i=>sm[i.id]={...i,GF:0,GA:0,P:0});
-  ME.forEach(m=>{
-    if(m.gol_domacin===null||dqMec(m)) return;
+  const dodaj=m=>{
     const sl=sluzbeni(m);
     if(sm[m.domacin]){ if(!sl){sm[m.domacin].GF+=m.gol_domacin;sm[m.domacin].GA+=m.gol_gost;} sm[m.domacin].P++; }
     if(sm[m.gost]){ if(!sl){sm[m.gost].GF+=m.gol_gost;sm[m.gost].GA+=m.gol_domacin;} sm[m.gost].P++; }
-  });
-  const sr=Object.values(sm).filter(r=>r.GF>0&&!r.diskvalifikovan).sort((a,b)=>b.GF-a.GF||a.GA-b.GA);
+  };
+  ME.forEach(m=>{ if(m.gol_domacin===null||dqMec(m)) return; dodaj(m); });
+  // plej-of: samo mečevi koji se računaju u kosturu (bez nepotrebnih 3. utakmica)
+  Object.values(PO_IZR||{}).forEach(st=>(st.games||[]).forEach(g=>{ if(g&&g.m) dodaj(g.m); }));
+  return Object.values(sm).filter(r=>r.GF>0&&!r.diskvalifikovan).sort((a,b)=>b.GF-a.GF||a.GA-b.GA);
+}
+function renderStrelci(){
+  // ── Strelci ──
+  const sr=strelciRows();
   const mx=sr[0]?.GF||1;
   document.getElementById('strelci-wrap').innerHTML=sr.length?'<div class="scorers-list">'+sr.map((r,i)=>{
     const pos=i+1;

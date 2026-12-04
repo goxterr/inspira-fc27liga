@@ -131,13 +131,20 @@ Pregled · Tabela · Mečevi · Strelci · Timovi · Playoff · Pravila · Glasa
 - Nalepnica za 1.–4. mesto prošle sezone pored imena (manja nego u kartici igrača: 40px, telefon 30px)
 
 ### Info obaveštenje (pop-up)
+- Dve vrste (admin → Info → Vrsta): "Tekst / slika" ili "YouTube video" (link + naslov + opcioni tekst) — YouTube prozor je širi (720px), 16:9 miniatura koja se pušta na sajtu, oznaka "Novi video", dugmad "Otvori na YouTube-u" i "Zatvori"; JSON `tip:'yt', yt:link`
 - Kad je uključeno u adminu: sajt se zamuti (blur) i prikazuje se prozor sa slikom, naslovom i tekstom; zatvara se SAMO dugmetom "Razumem" (ne klikom van, ne swipe-om)
 - Posle zatvaranja ne prikazuje se ponovo istom posetiocu (localStorage `fc27_info_procitano` = verzija) — dok admin ne sačuva izmenu ili ga ponovo uključi
 - Učitava se zajedno sa pravilima (`pravila` id 1, 2, 3); realtime — ako se uključi dok je sajt otvoren, pojavljuje se odmah
 
+### Video (YouTube)
+- Pregled, desna kolona: boks "Finale i meč za 3. mesto" (rezultati, šampion, dugme "Video finala"; klik na rezultat otvara duel) iznad boksa Video (miniatura → klik pušta video na sajtu, iframe youtube-nocookie), pa Poslednji rezultati i Sledeći mečevi
+- Video finala: dugme ispod finala u plej-of kosturu (`poFinaleExtra`, postoji samo na sajtu — zajednički kod ga poziva preko `typeof`), u boksu Finale i u kartici duela finalnog para
+- Linkovi: admin → Info → "Video na sajtu" (`pravila` id=2 JSON `video_naslovna:{url,naslov}`, `video_finale`); dok nisu sačuvani koristi se `VIDEO_FINALE_DEFAULT` (https://youtu.be/YCMdKidKai8). Prazan link na naslovnoj = boks se ne prikazuje
+
 ### Kartica igrača (pop-up)
 - Fotografija igrača na vrhu kartice: fajl `Ime_Prezime.webp` u korenu repo-a bez kvačica (npr. `Goran_Bilic.webp`); redosled imena nije bitan za fajlove iz liste `FOTO_IGRACA`, a novi fajl imenovan kao u bazi radi i bez dopisivanja u listu. Nema slike → kartica bez fotografije
 - Klik na ime igrača bilo gde (tabele, kartice, Mečevi, Strelci, Playoff) → fotografija, veliko ime + nalepnica-medalja za 1.–4. mesto prošle sezone (desno od imena), firma, rang tima, oznaka "N. sezona" (desno, odvojeno), golovi, najveća pobeda, najveći poraz (liga), forma
+- Bedževi plasmana u kartici igrača i duelu: FC27 (ova sezona, `OVA_SEZONA`: Bilić 1, Gojković 2, Horvat 3, Zedi 4; zelena oznaka) i FC26 (prošla) — slike 1.webp–4.webp sa oznakom sezone (`bedzeviHtml`)
 - Medalje za prošlogodišnji plasman: iz `plasman_prosle` koji počinje sa "1."–"4.", a ako nije upisan — iz liste `PROSLA_SEZONA` u kodu (Berkes 1, Zedi 2, Bilić 3, Cetina 4); u tabelama samo trofej 🏆 uz ime prvaka (Berkes), u kartici nalepnica `1.webp`–`4.webp` (koren repo-a)
 - Sezona igrača: kolona `igraci.sezona` (1 = prva: Bodiroga, Gojković, Radosavljević); dok je nema u bazi, 2 za sve osim liste `PRVA_SEZONA`
 - Fotografije su isečene jednako za sve (odnos 1.15:1, ~12% prostora iznad glave, ceo grb i natpis na dresu) automatskim prepoznavanjem glave i ramena; `FOTO_VERZIJA` u kodu povećati kad se slike zamene (da browser ne prikaže stare)
@@ -166,7 +173,7 @@ Pregled · Tabela · Mečevi · Strelci · Timovi · Playoff · Pravila · Glasa
 - Kad je u adminu zaključan: na tabu Mečevi traka "Regularni deo je završen…", neodigrani mečevi bez polja za unos ("🔒 nije odigran"), Sledeći mečevi na Pregledu: "Regularni deo je završen — igra se plej-of" sa linkom na Plej-of (`ligaZakljucana()`)
 
 ### Strelci
-- Samo igrači sa bar 1 golom, rang po datim golovima
+- Samo igrači sa bar 1 golom, rang po datim golovima; računaju se liga + plej-of (samo mečevi koji važe u kosturu), bez službenih 3:0 / 0:3 (`strelciRows`). Baner "Najbolji napad" = prvi strelac
 
 ### Timovi
 - Baner (zakrpe Inspira grupa + EA Sports FC 27) + 10 kartica rangova u 2 reda po 5 (5★ → 0.5★, linkovi na SoFIFA)
@@ -422,6 +429,19 @@ Format unosa:
 ---
 
 ## Changelog / Projektni dnevnik
+---
+
+### [04.12.2026] — Finale na naslovnoj, video, bedževi FC27, strelci sa plej-ofom
+
+**Urađeno:**
+- Strelci i "Najbolji napad": liga + plej-of, bez 3:0 / 0:3
+- Pregled: boks Finale i meč za 3. mesto + boks Video iznad Poslednjih rezultata
+- Video finala (https://youtu.be/YCMdKidKai8): u plej-of kosturu, boksu Finale i kartici duela finala; video se pušta direktno na sajtu
+- Bedževi FC27: Bilić 1, Gojković 2, Horvat 3, Zedi 4 (uz postojeće FC26)
+- Admin → Info: obaveštenje tipa "YouTube video" i sekcija "Video na sajtu"
+
+**Fajlovi:** `index.html` + `admir.html` + `readme.md`
+
 ---
 
 ### [20.11.2026] — Službeni rezultati 3:0 bez golova
