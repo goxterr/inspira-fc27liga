@@ -275,6 +275,7 @@
   <button class="tab" onclick="showTab('pravila',this)">Pravila</button>
   <button class="tab" onclick="showTab('ferplej',this)">Glasanje</button>
   <button class="tab" onclick="showTab('info',this)">Info</button>
+  <button class="tab" onclick="showTab('video',this)">Video</button>
   <button class="tab" onclick="showTab('log',this)">Log</button>
 </div>
 <main>
@@ -369,13 +370,18 @@
     <div class="stitle" style="font-size:15px;margin-top:6px">Pregled</div>
     <div id="info-pregled"></div>
 
-    <div class="stitle" style="margin-top:28px">Video na sajtu</div>
+  </div>
+
+  <div id="tab-video" class="section">
+    <div class="stitle">Video</div>
     <div class="card" style="display:flex;flex-direction:column;gap:12px">
-      <div><label>Video na naslovnoj — YouTube link</label><input type="text" id="vid-n-url" placeholder="https://youtu.be/... (prazno = bez videa na naslovnoj)"></div>
-      <div><label>Naslov videa na naslovnoj</label><input type="text" id="vid-n-naslov" placeholder="npr. Finale FC27 Lige"></div>
-      <div><label>Video finala — YouTube link</label><input type="text" id="vid-f-url" placeholder="https://youtu.be/..."><div class="am-note">Prikazuje se kao dugme "Video finala" u plej-of kosturu, u boksu Finale na naslovnoj i u kartici finalnog meča.</div></div>
-      <div><button class="btn btn-g" onclick="sacuvajVideo()">Sačuvaj video podešavanja</button></div>
+      <div><label>Video na naslovnoj — YouTube link</label><input type="text" id="vid-n-url" placeholder="https://youtu.be/..." oninput="vidPregled()"><div class="am-note">Nalepi novi link i klikni Sačuvaj — na naslovnoj se prikazuje miniatura sa dugmetom za puštanje. Prazno polje = boks se ne prikazuje.</div></div>
+      <div><label>Naslov boksa</label><input type="text" id="vid-n-naslov" placeholder="npr. Finale FC27 Lige" oninput="vidPregled()"></div>
+      <div><label>Video finala — YouTube link</label><input type="text" id="vid-f-url" placeholder="https://youtu.be/..."><div class="am-note">Dugme "Video finala" u plej-of kosturu, u boksu Finale na naslovnoj i u kartici finalnog meča. Prazno = bez dugmeta.</div></div>
+      <div><button class="btn btn-g" onclick="sacuvajVideo()">Sačuvaj</button></div>
     </div>
+    <div class="stitle" style="font-size:15px;margin-top:6px">Pregled na naslovnoj</div>
+    <div id="vid-pregled" style="max-width:420px"></div>
   </div>
 
   <div id="tab-log" class="section">
@@ -644,6 +650,7 @@ function showTab(t,btn){
   if(t==='pravila') loadPravila();
   if(t==='ferplej') loadFerPlejAdmin();
   if(t==='info') loadInfo();
+  if(t==='video') loadVideo();
   if(t==='playoff') renderAdminPlayoff();
   if(t==='log') loadLog();
 }
@@ -1053,6 +1060,13 @@ async function loadVideo(){
   document.getElementById('vid-n-url').value=n.url||'';
   document.getElementById('vid-n-naslov').value=n.naslov||'';
   document.getElementById('vid-f-url').value=('video_finale' in p)?(p.video_finale||''):VIDEO_FINALE_DEFAULT;
+  vidPregled();
+}
+function vidPregled(){
+  const id=ytId(document.getElementById('vid-n-url').value), n=document.getElementById('vid-n-naslov').value.trim();
+  document.getElementById('vid-pregled').innerHTML=id
+    ?`<div class="info-pv"><div class="ib" style="padding:12px 14px 8px"><h3 style="font-size:20px">${escH(n||'Video')}</h3></div><div class="info-yt-pv"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span></span></div></div>`
+    :'<div class="empty" style="padding:0.5rem 0">'+(document.getElementById('vid-n-url').value.trim()?'Link nije ispravan YouTube link':'Nema videa na naslovnoj')+'</div>';
 }
 async function sacuvajVideo(){
   const nu=document.getElementById('vid-n-url').value.trim(), nn=document.getElementById('vid-n-naslov').value.trim(), fu=document.getElementById('vid-f-url').value.trim();
@@ -1072,7 +1086,7 @@ async function loadInfo(){
   document.getElementById('info-yt').value=o.yt||'';
   document.querySelectorAll('input[name="info-tip"]').forEach(r=>r.checked=(r.value===(o.tip==='yt'?'yt':'tekst')));
   INFO_SLIKA=o.slika||''; INFO_AKTIVNO=!!o.aktivno;
-  infoTip(); loadVideo();
+  infoTip();
   document.getElementById('sw-info').checked=INFO_AKTIVNO;
   infoStatus(o); infoPregled();
 }

@@ -139,7 +139,7 @@ Pregled · Tabela · Mečevi · Strelci · Timovi · Playoff · Pravila · Glasa
 ### Video (YouTube)
 - Pregled, desna kolona: boks "Finale i meč za 3. mesto" (rezultati, šampion, dugme "Video finala"; klik na rezultat otvara duel) iznad boksa Video (miniatura → klik pušta video na sajtu, iframe youtube-nocookie), pa Poslednji rezultati i Sledeći mečevi
 - Video finala: dugme ispod finala u plej-of kosturu (`poFinaleExtra`, postoji samo na sajtu — zajednički kod ga poziva preko `typeof`), u boksu Finale i u kartici duela finalnog para
-- Linkovi: admin → Info → "Video na sajtu" (`pravila` id=2 JSON `video_naslovna:{url,naslov}`, `video_finale`); dok nisu sačuvani koristi se `VIDEO_FINALE_DEFAULT` (https://youtu.be/YCMdKidKai8). Prazan link na naslovnoj = boks se ne prikazuje
+- Linkovi: admin → tab Video (`pravila` id=2 JSON `video_naslovna:{url,naslov}`, `video_finale`); dok nisu sačuvani koristi se `VIDEO_FINALE_DEFAULT` (https://youtu.be/YCMdKidKai8). Prazan link na naslovnoj = boks se ne prikazuje
 
 ### Kartica igrača (pop-up)
 - Fotografija igrača na vrhu kartice: fajl `Ime_Prezime.webp` u korenu repo-a bez kvačica (npr. `Goran_Bilic.webp`); redosled imena nije bitan za fajlove iz liste `FOTO_IGRACA`, a novi fajl imenovan kao u bazi radi i bez dopisivanja u listu. Nema slike → kartica bez fotografije
@@ -206,7 +206,7 @@ Pregled · Tabela · Mečevi · Strelci · Timovi · Playoff · Pravila · Glasa
 Adresa: `/admir` (fajl `admir.html`; nema login — TODO). Stara adresa /admin više ne postoji
 
 ### Tabovi
-Igrači · Rezultati · Playoff · Pravila · Glasanje · Info · Log
+Igrači · Rezultati · Playoff · Pravila · Glasanje · Info · Video · Log
 
 ### Igrači — unos
 - Čuvaju se SAMO: Ime i prezime, Mejl, Rang (zvezdice)
@@ -429,6 +429,15 @@ Format unosa:
 ---
 
 ## Changelog / Projektni dnevnik
+---
+
+### [04.12.2026] — Admin: poseban tab Video
+
+**Urađeno:**
+- Podešavanja videa premeštena iz Info taba u novi tab "Video" (link i naslov videa na naslovnoj, link videa finala) sa pregledom kako izgleda na naslovnoj
+
+**Fajlovi:** `admir.html` + `readme.md`
+
 ---
 
 ### [04.12.2026] — Finale na naslovnoj, video, bedževi FC27, strelci sa plej-ofom
